@@ -1,4 +1,5 @@
 ---
+---
 title: VSCI Methodology & Quantitative Framework
 ---
 
@@ -6,19 +7,21 @@ title: VSCI Methodology & Quantitative Framework
 
 ---
 
-# VSCI METHODOLOGY
-## Vivien’s Sovereign Capability Index
+# VSCI METHODOLOGY (CORE v3.0)
+## Vivien’s Sovereignty Complexity Index
 
 > *"When a sovereign space lacks an independent digital perimeter, its independence is merely a temporary lease granted by a remote server."*  
 > — **Vivien Yor**
 
+**Official Monograph DOI:** `10.5281/zenodo.24992318` • **Glossary v3.0 DOI:** `10.5281/zenodo.21836891`
+
 ---
 
-## 1. Philosophical Foundation: Techno-Realism & Fractal Sovereignty
+## 1. Philosophical Foundation: Transactional Technorealism & Fractal Sovereignty
 
-In the era of **Technological Westphalia** and **Cyber-Baroque**, classical economic, managerial, and psychometric metrics have lost their diagnostic precision. Gross Domestic Product (GDP), market capitalization, or high social status no longer guarantee genuine agency. An actor may possess immense legal or financial weight while existing in a state of **"Rented Sovereignty"**—where its cloud infrastructure, algorithmic stack, and cognitive perimeter are controlled by external hyperscalers or rival jurisdictions.
+In the era of **Technological Westphalia** and **Cybernetic Baroque**, classical economic, managerial, and psychometric metrics have lost their diagnostic precision. Gross Domestic Product (GDP), market capitalization, or high social status no longer guarantee genuine agency. An actor may possess immense legal or financial weight while existing in a state of **"Rented Sovereignty"**—where its cloud infrastructure, algorithmic stack, and cognitive perimeter are controlled by external hyperscalers or rival jurisdictions.
 
-**VSCI (Vivien’s Sovereign Capability Index)** is a proprietary quantitative-qualitative methodology developed at **VSCI Laboratory CRAG** to measure real-world technological insulation, infrastructural autarky, and decision-making autonomy.
+**VSCI (Vivien’s Sovereignty Complexity Index)** is a proprietary quantitative-qualitative methodology developed at **VSCI Laboratory** to measure real-world technological insulation, infrastructural autarky, and decision-making autonomy through the composite **Sovereign Capability Score ($S_{VSCI}$)**.
 
 ### The Fractal Principle
 The VSCI methodology is built on a fractal architecture: the laws of sovereignty conservation remain invariant across any level of system complexity. The exact same four-vector mathematical apparatus applies to five classes of actors:
@@ -28,6 +31,7 @@ The VSCI methodology is built on a fractal architecture: the laws of sovereignty
 3. **Network Level:** Geopolitical alliances, military blocs, and trade unions.
 4. **Micro-Level:** The individual (autonomy of human will under algorithmic pressure).
 5. **Symbiotic Level:** The "Human–AI" cognitive hybrid (assessing whether the human remains the architect of meaning or degrades into a biological interface attached to a neural network).
+
 
 ---
 
