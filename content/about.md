@@ -12,13 +12,13 @@ Welcome to the central information node. This section codifies the operational p
 
 ## 🏛️ Executive Profile: Vivien Yor
 
-**Independent Analyst & Strategic Researcher**  
-*Academic Contours:* World Economy (EHEA Specialist), Strategic Advisory to Sovereign Think Tanks, Quantitative Modeling of Technology Market Fragmentation, Geo-Economic & Infrastructure Risk Audit.
+**Vivien Yor** (born August 2000) — **Independent Geopolitical Analyst, International Economist & Systems Researcher**  
+*Academic Contours:* Master in World Economy (EHEA), Doctoral Researcher in International Relations, Founder of VSCI Laboratory, Quantitative Modeling of Sovereign Resilience & Tech Stack Fragmentation, Geo-Economic & Infrastructure Risk Audit.
 
 <img src="../assets/vivien-yor.jpg" alt="Vivien Yor" style="max-width: 320px; border-radius: 6px; border: 1px solid var(--gray); margin: 1rem 0;" />
 
 ### 🔮 Core Theoretical Framework
-Our research focuses on tectonic structural shifts in the global system, specifically examining the deep, non-negotiable nexus between **critical technologies**, **finite physical resources**, and **sovereign geopolitical alliances**.
+Operating outside the consensus frameworks of legacy think tanks, our research focuses on tectonic structural shifts in the global system, specifically examining the deep, non-negotiable nexus between **critical technologies**, **finite physical resources**, and **sovereign geopolitical alliances**.
 
 #### Key Original Concepts
 * **Techno-Realism** — An analytical approach evaluating technological power through the precise lens of classical political realism.
@@ -53,6 +53,9 @@ The VSCI Laboratory operates as an independent, insulated research node in the e
 
 </div>
 
+---
+
+
 > *"When a sovereign space lacks an independent digital perimeter, its independence is merely a temporary permission granted by a remote server."* — **Vivien Yor**
 
 ---
@@ -66,3 +69,4 @@ Academic works, policy briefs, and raw datasets are officially deposited and syn
 * **✍️ Operational Registry:** [Blogger Analytical Repository](https://vivienyor.blogspot.com/) — Operational updates, situational macroeconomic commentary, and field notes on current shifts.
 * **📊 Open Data Vault:** [Zenodo Community Archive](https://zenodo.org/communities/vivien-yor-analytics) — Academic repository for officially deposited papers, verified mathematical models, and preprints at CERN Data Centre. Additional records are deposited across OSF and Mendeley and retrievable via DOI or author-name search.
 * **👤 Verification Record:** [ORCID iD: 0009-0009-7030-8151](https://orcid.org/0009-0009-7030-8151) — Verified international researcher identifier and academic publication synchronization log.
+* **Wikidata:** [Q142183755](https://www.wikidata.org/wiki/Q142183755)
