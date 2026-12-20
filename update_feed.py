@@ -4,9 +4,24 @@ from datetime import datetime
 
 CONTENT_DIR = "content"
 PUB_DIR = os.path.join(CONTENT_DIR, "publications")
+DATASET_DIR = os.path.join(CONTENT_DIR, "dataset")
+
 INDEX_FILE = os.path.join(CONTENT_DIR, "index.md")
+DATASET_INDEX_FILE = os.path.join(DATASET_DIR, "index.md")
 
 FILENAME_PATTERN = re.compile(r"^(en|ru|fr|es)_(\d{2}-\d{2}-\d{4})_(.+)\.md$", re.IGNORECASE)
+
+# Красивые заголовки для стандартных названий 4 папок (если названы иначе — подставит имя папки с большой буквы)
+FOLDER_TITLES = {
+    "states": "Sovereign States",
+    "countries": "Sovereign States",
+    "blocs": "Supranational Blocs & Alliances",
+    "alliances": "Supranational Blocs & Alliances",
+    "corporations": "Corporations & Infrastructure Monopolies",
+    "companies": "Corporations & Infrastructure Monopolies",
+    "actors": "Strategic Actors & Key Personalities",
+    "people": "Strategic Actors & Key Personalities",
+}
 
 def extract_title(filepath, fallback):
     with open(filepath, "r", encoding="utf-8") as f:
@@ -16,7 +31,7 @@ def extract_title(filepath, fallback):
         return match.group(1).strip()
     return fallback
 
-def build_index():
+def build_main_index():
     os.makedirs(PUB_DIR, exist_ok=True)
     articles = []
 
@@ -24,12 +39,12 @@ def build_index():
         match = FILENAME_PATTERN.match(filename)
         if not match:
             continue
-        
+
         lang = match.group(1).lower()
         date_str = match.group(2)
         slug = match.group(3)
         filepath = os.path.join(PUB_DIR, filename)
-        
+
         try:
             date_obj = datetime.strptime(date_str, "%d-%m-%Y")
         except ValueError:
@@ -37,7 +52,7 @@ def build_index():
 
         title = extract_title(filepath, slug.replace("-", " "))
         url = f"./publications/{filename[:-3]}"
-        
+
         articles.append({
             "date_obj": date_obj,
             "date_str": date_str,
@@ -72,7 +87,7 @@ def build_index():
 title: Published Analyses & Chronological Papers
 ---
 
-**Navigation:** [Publications](index) | [Methodology](methodology) | [About Laboratory](about)
+**Navigation:** [Publications](index) | [Dataset](dataset/index) | [Methodology](methodology) | [About Laboratory](about)
 
 ---
 
@@ -104,7 +119,84 @@ title: Published Analyses & Chronological Papers
     with open(INDEX_FILE, "w", encoding="utf-8") as f:
         f.write(content)
 
-    print(f"Updated index.md with {len(articles)} articles.")
+    print(f"Updated main index.md with {len(articles)} articles.")
+
+def build_dataset_index():
+    os.makedirs(DATASET_DIR, exist_ok=True)
+    subfolders = sorted([
+        d for d in os.listdir(DATASET_DIR)
+        if os.path.isdir(os.path.join(DATASET_DIR, d)) and not d.startswith(".")
+    ])
+
+    sections_md = []
+    total_profiles = 0
+
+    for folder in subfolders:
+        folder_path = os.path.join(DATASET_DIR, folder)
+        display_title = FOLDER_TITLES.get(folder.lower(), folder.replace("-", " ").title())
+        profiles = []
+
+        for filename in os.listdir(folder_path):
+            if not filename.endswith(".md") or filename.lower() == "index.md":
+                continue
+
+            filepath = os.path.join(folder_path, filename)
+            match = FILENAME_PATTERN.match(filename)
+
+            if match:
+                date_str = match.group(2)
+                slug = match.group(3)
+                try:
+                    date_obj = datetime.strptime(date_str, "%d-%m-%Y")
+                except ValueError:
+                    date_obj = datetime.min
+            else:
+                date_str = "—"
+                slug = filename[:-3]
+                date_obj = datetime.min
+
+            title = extract_title(filepath, slug.replace("-", " ").title())
+            note_slug = filename[:-3]
+            profiles.append({
+                "date_obj": date_obj,
+                "date_str": date_str,
+                "title": title,
+                "link": f"[[dataset/{folder}/{note_slug}|{title}]]"
+            })
+
+        profiles.sort(key=lambda x: (x["date_obj"], x["title"]), reverse=True)
+        total_profiles += len(profiles)
+
+        sections_md.append(f"### {display_title} ({len(profiles)})\n")
+        if not profiles:
+            sections_md.append("*No profiles added to this category yet.*\n")
+        else:
+            sections_md.append("| Updated | Profile / Dossier |")
+            sections_md.append("| :--- | :--- |")
+            for p in profiles:
+                sections_md.append(f"| `{p['date_str']}` | {p['link']} |")
+            sections_md.append("")
+
+    body_text = "\n".join(sections_md) if sections_md else "*No categories found in `content/dataset/`.*"
+
+    dataset_content = f"""---
+title: VSCI Dataset & Actor Profiles
+---
+
+**Navigation:** [Publications](../index) | [Dataset](index) | [Methodology](../methodology) | [About Laboratory](../about)
+
+---
+
+Structured quantitative dossiers, sovereignty audits, and empirical datasets evaluated under the **VSCI (Vivien's Sovereign Capability Index)** framework. Total indexed profiles: **{total_profiles}**.
+
+{body_text}
+"""
+
+    with open(DATASET_INDEX_FILE, "w", encoding="utf-8") as f:
+        f.write(dataset_content)
+
+    print(f"Updated dataset/index.md with {total_profiles} profiles across {len(subfolders)} folders.")
 
 if __name__ == "__main__":
-    build_index()
+    build_main_index()
+    build_dataset_index()

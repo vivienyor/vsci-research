@@ -2,7 +2,7 @@
 title: About the Author & VSCI Laboratory CRAG
 ---
 
-**Navigation:** [Publications](index) | [Methodology](methodology) | [About Laboratory](about)
+**Navigation:** [Publications](index) | [Dataset](dataset/index) | [Methodology](methodology) | [About Laboratory](about)
 
 ---
 

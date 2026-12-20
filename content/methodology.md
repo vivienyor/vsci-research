@@ -3,7 +3,8 @@
 title: VSCI Methodology & Quantitative Framework
 ---
 
-**Navigation:** [Publications](index) | [Methodology](methodology) | [About Laboratory](about)
+**Navigation:** [Publications](index) | [Dataset](dataset/index) | [Methodology](methodology) | [About Laboratory](about)
+
 
 ---
 
