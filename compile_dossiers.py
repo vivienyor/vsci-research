@@ -89,13 +89,16 @@ def format_list(val):
 
 def process_file(filepath):
     with open(filepath, "r", encoding="utf-8") as f:
-        content = f.read().replace("\(\r\\)n", "\n")
+        content = f.read().replace("\(\r\\)n", "\n").lstrip()
 
-    fm_match = re.match(r"^---\s*\n(.*?)\n---\s*\n(.*)\$", content, re.DOTALL)
-    if not fm_match:
+    if not content.startswith("---"):
         return
 
-    fm_raw, body = fm_match.group(1), fm_match.group(2)
+    parts = content.split("---", 2)
+    if len(parts) < 3:
+        return
+
+    fm_raw, body = parts[1], parts[2]
     try:
         meta = yaml.safe_load(fm_raw) or {}
     except Exception:
@@ -162,10 +165,10 @@ def process_file(filepath):
             body = svg_html + "\n\n" + body
 
     if "title:" not in fm_raw:
-        fm_raw = f'title: "{actor_name} — Sovereignty Audit ({meta.get("horizon", "2026–2056")})"\n' + fm_raw
+        fm_raw = f'\ntitle: "{actor_name} — Sovereignty Audit ({meta.get("horizon", "2026–2056")})"' + fm_raw
 
     with open(filepath, "w", encoding="utf-8") as f:
-        f.write(f"---\n{fm_raw}\n---\n{body}")
+        f.write(f"---{fm_raw}---{body}")
 
 def run():
     if not os.path.exists(DATASET_DIR):
