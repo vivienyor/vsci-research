@@ -4,7 +4,6 @@ import math
 import yaml
 
 DATASET_DIR = os.path.join("content", "dataset")
-ASSETS_DIR = os.path.join(DATASET_DIR, "assets")
 
 def get_tier_en(score):
     if score >= 0.85:
@@ -18,7 +17,7 @@ def get_tier_en(score):
     else:
         return "PROTECTORATE / DEPENDENT ZONE (0.00–0.39)"
 
-def generate_svg_radar(actor_name, v, s, c, i, score, output_svg_path):
+def build_inline_svg(actor_name, v, s, c, i, score):
     values = [v, s, c, i]
     labels = [
         f"V (Volatility): {v:.2f}",
@@ -32,21 +31,22 @@ def generate_svg_radar(actor_name, v, s, c, i, score, output_svg_path):
     angles = [-math.pi / 2, 0, math.pi / 2, math.pi]
 
     svg = [
+        f'<div style="margin: 1.5rem 0;">',
         f'<svg xmlns="http://w3.org" viewBox="0 0 540 430" width="100%" style="max-width: 540px; font-family: sans-serif; background: transparent;">',
-        f'<text x="{cx}" y="25" text-anchor="middle" font-size="15" font-weight="bold" fill="#2b2b2b">{actor_name} — VSCI Vector Profile</text>',
-        f'<text x="{cx}" y="45" text-anchor="middle" font-size="12" fill="#555555">Composite Score S_VSCI = {score:.3f} • {get_tier_en(score)}</text>'
+        f'<text x="{cx}" y="25" text-anchor="middle" font-size="15" font-weight="bold" fill="currentColor">{actor_name} — VSCI Vector Profile</text>',
+        f'<text x="{cx}" y="45" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.75">Composite Score S_VSCI = {score:.3f} • {get_tier_en(score)}</text>'
     ]
 
     for level in [0.2, 0.4, 0.6, 0.8, 1.0]:
         r = max_r * level
-        svg.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#cccccc" stroke-width="1" stroke-dasharray="3,3"/>')
+        svg.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#999999" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="3,3"/>')
         svg.append(f'<text x="{cx + 4}" y="{cy - r - 2}" font-size="9" fill="#888888">{level:.1f}</text>')
 
     pts = []
     for idx, ang in enumerate(angles):
         x_end = cx + max_r * math.cos(ang)
         y_end = cy + max_r * math.sin(ang)
-        svg.append(f'<line x1="{cx}" y1="{cy}" x2="{x_end}" y2="{y_end}" stroke="#bbbbbb" stroke-width="1"/>')
+        svg.append(f'<line x1="{cx}" y1="{cy}" x2="{x_end}" y2="{y_end}" stroke="#999999" stroke-opacity="0.5" stroke-width="1"/>')
 
         r_val = max_r * min(max(values[idx], 0.0), 1.0)
         px = cx + r_val * math.cos(ang)
@@ -62,20 +62,18 @@ def generate_svg_radar(actor_name, v, s, c, i, score, output_svg_path):
         else:
             tx, ty, anchor = cx - max_r - 10, cy + 4, "end"
 
-        svg.append(f'<text x="{tx}" y="{ty}" text-anchor="{anchor}" font-size="11" font-weight="600" fill="#284b63">{labels[idx]}</text>')
+        svg.append(f'<text x="{tx}" y="{ty}" text-anchor="{anchor}" font-size="11" font-weight="600" fill="currentColor">{labels[idx]}</text>')
 
     points_str = " ".join(pts)
-    svg.append(f'<polygon points="{points_str}" fill="rgba(54, 162, 235, 0.22)" stroke="rgba(54, 162, 235, 1)" stroke-width="2.5"/>')
+    svg.append(f'<polygon points="{points_str}" fill="rgba(54, 162, 235, 0.25)" stroke="rgba(54, 162, 235, 1)" stroke-width="2.5"/>')
 
     for pt in pts:
         x_p, y_p = pt.split(",")
         svg.append(f'<circle cx="{x_p}" cy="{y_p}" r="4" fill="rgba(54, 162, 235, 1)"/>')
 
     svg.append('</svg>')
-
-    os.makedirs(os.path.dirname(output_svg_path), exist_ok=True)
-    with open(output_svg_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(svg))
+    svg.append('</div>')
+    return "\n".join(svg)
 
 def format_list(val):
     if not val:
@@ -111,24 +109,21 @@ def process_file(filepath):
     tier = get_tier_en(total)
 
     base_name = os.path.splitext(os.path.basename(filepath))[0]
-    actor_name = meta.get("title") or meta.get("country") or base_name
-    svg_filename = f"{base_name}-radar.svg"
-    svg_path = os.path.join(ASSETS_DIR, svg_filename)
+    actor_name = meta.get("country") or meta.get("title") or base_name
+    svg_html = build_inline_svg(actor_name, v_raw, s, c, i, total)
 
-    generate_svg_radar(actor_name, v_raw, s, c, i, total, svg_path)
+    table_md = (
+        "| Vector | Raw Value | Effective Weight | VSCI Contribution |\n"
+        "| :--- | :---: | :---: | :---: |\n"
+        f"| **V (Volatility)** | `{v_raw:.2f}` | 15% *(as 1−V = {v_eff:.2f})* | `{(0.15 * v_eff):.4f}` |\n"
+        f"| **S (Stack)** | `{s:.2f}` | 30% | `{(0.30 * s):.4f}` |\n"
+        f"| **C (Cyber Potential)** | `{c:.2f}` | 25% | `{(0.25 * c):.4f}` |\n"
+        f"| **I (Infrastructure)** | `{i:.2f}` | 30% | `{(0.30 * i):.4f}` |\n"
+        f"| **COMPOSITE VSCI SCORE** | **`{total:.3f}`** | **100%** | **{tier}** |\n\n"
+        f"{svg_html}"
+    )
 
-    static_block = f"""| Vector | Raw Value | Effective Weight | VSCI Contribution |
-
-| :--- | :---: | :---: | :---: |
-| **V (Volatility)** | `{v_raw:.2f}` | 15% *(as 1−V = {v_eff:.2f})* | `{(0.15 * v_eff):.4f}` |
-| **S (Stack)** | `{s:.2f}` | 30% | `{(0.30 * s):.4f}` |
-| **C (Cyber Potential)** | `{c:.2f}` | 25% | `{(0.25 * c):.4f}` |
-| **I (Infrastructure)** | `{i:.2f}` | 30% | `{(0.30 * i):.4f}` |
-| **COMPOSITE VSCI SCORE** | **`{total:.3f}`** | **100%** | **{tier}** |
-
-![[{svg_filename}]]"""
-
-    body = re.sub(r"```dataviewjs.*?```", static_block, body, flags=re.DOTALL)
+    body = re.sub(r"```dataviewjs.*?```", table_md, body, flags=re.DOTALL)
 
     replacements = {
         r"`=\s*this\.file\.name\s*`": str(actor_name),
@@ -159,7 +154,7 @@ def run():
         for file in files:
             if file.endswith(".md") and file.lower() != "index.md":
                 process_file(os.path.join(root, file))
-    print("Compiled all VSCI Obsidian dossiers into static tables and SVG radars.")
+    print("Compiled all VSCI Obsidian dossiers with inline SVG radars.")
 
 if __name__ == "__main__":
     run()
