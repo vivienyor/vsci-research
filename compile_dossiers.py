@@ -86,7 +86,7 @@ def process_file(filepath):
     with open(filepath, "r", encoding="utf-8") as f:
         content = f.read()
 
-    fm_match = re.match(r"^---\s*\n(.*?)\n---\s*\n(.*)$", content, re.DOTALL)
+    fm_match = re.match(r"^---\s*\n(.*?)\n---\s*\n(.*)\$", content, re.DOTALL)
     if not fm_match:
         return
 
@@ -96,50 +96,68 @@ def process_file(filepath):
     except Exception:
         return
 
-    if "v_vector" not in meta:
+    # Поддержка 2 форматов: 1) Obsidian (v_vector) и 2) Старые досье (vectors.v_volatility)
+    vectors_dict = meta.get("vectors") if isinstance(meta.get("vectors"), dict) else {}
+
+    if "v_vector" in meta:
+        v_raw = float(meta.get("v_vector", 0))
+        s = float(meta.get("s_vector", 0))
+        c = float(meta.get("c_vector", 0))
+        i = float(meta.get("i_vector", 0))
+    elif "v_volatility" in vectors_dict:
+        v_raw = float(vectors_dict.get("v_volatility", 0))
+        s = float(vectors_dict.get("s_stack", 0))
+        c = float(vectors_dict.get("c_cyber", 0))
+        i = float(vectors_dict.get("i_infrastructure", 0))
+    else:
         return
 
-    v_raw = float(meta.get("v_vector", 0))
     v_eff = 1.0 - v_raw
-    s = float(meta.get("s_vector", 0))
-    c = float(meta.get("c_vector", 0))
-    i = float(meta.get("i_vector", 0))
-
-    total = (0.15 * v_eff) + (0.30 * s) + (0.25 * c) + (0.30 * i)
+    total = float(meta["vsci_score"]) if "vsci_score" in meta else ((0.15 * v_eff) + (0.30 * s) + (0.25 * c) + (0.30 * i))
     tier = get_tier_en(total)
 
     base_name = os.path.splitext(os.path.basename(filepath))[0]
-    actor_name = meta.get("country") or meta.get("title") or base_name
+    actor_name = meta.get("actor") or meta.get("country") or meta.get("title") or base_name
     svg_html = build_inline_svg(actor_name, v_raw, s, c, i, total)
 
-    table_md = (
-        "| Vector | Raw Value | Effective Weight | VSCI Contribution |\n"
-        "| :--- | :---: | :---: | :---: |\n"
-        f"| **V (Volatility)** | `{v_raw:.2f}` | 15% *(as 1−V = {v_eff:.2f})* | `{(0.15 * v_eff):.4f}` |\n"
-        f"| **S (Stack)** | `{s:.2f}` | 30% | `{(0.30 * s):.4f}` |\n"
-        f"| **C (Cyber Potential)** | `{c:.2f}` | 25% | `{(0.25 * c):.4f}` |\n"
-        f"| **I (Infrastructure)** | `{i:.2f}` | 30% | `{(0.30 * i):.4f}` |\n"
-        f"| **COMPOSITE VSCI SCORE** | **`{total:.3f}`** | **100%** | **{tier}** |\n\n"
-        f"{svg_html}"
-    )
+    # Сценарий 1: Карточка из Obsidian с блоком dataviewjs
+    if "```dataviewjs" in body:
+        table_md = (
+            "| Vector | Raw Value | Effective Weight | VSCI Contribution |\n"
+            "| :--- | :---: | :---: | :---: |\n"
+            f"| **V (Volatility)** | `{v_raw:.2f}` | 15% *(as 1−V = {v_eff:.2f})* | `{(0.15 * v_eff):.4f}` |\n"
+            f"| **S (Stack)** | `{s:.2f}` | 30% | `{(0.30 * s):.4f}` |\n"
+            f"| **C (Cyber Potential)** | `{c:.2f}` | 25% | `{(0.25 * c):.4f}` |\n"
+            f"| **I (Infrastructure)** | `{i:.2f}` | 30% | `{(0.30 * i):.4f}` |\n"
+            f"| **COMPOSITE VSCI SCORE** | **`{total:.3f}`** | **100%** | **{tier}** |\n\n"
+            f"{svg_html}"
+        )
+        body = re.sub(r"```dataviewjs.*?```", table_md, body, flags=re.DOTALL)
 
-    body = re.sub(r"```dataviewjs.*?```", table_md, body, flags=re.DOTALL)
+        replacements = {
+            r"`=\s*this\.file\.name\s*`": str(actor_name),
+            r"`=\s*this\.v_vector\s*`": f"{v_raw:.2f}",
+            r"\[=\s*this\.v_vector\s*\]": f"[{v_raw:.2f}]",
+            r"\[=\s*this\.s_vector\s*\]": f"[{s:.2f}]",
+            r"\[=\s*this\.c_vector\s*\]": f"[{c:.2f}]",
+            r"\[=\s*this\.i_vector\s*\]": f"[{i:.2f}]",
+            r"`=\s*this\.vsci_influences_on\s*`": format_list(meta.get("vsci_influences_on")),
+            r"`=\s*this\.vsci_dependent_on\s*`": format_list(meta.get("vsci_dependent_on")),
+            r"`=\s*this\.vsci_competes_with\s*`": format_list(meta.get("vsci_competes_with")),
+            r"`=\s*this\.vsci_cooperates_with\s*`": format_list(meta.get("vsci_cooperates_with")),
+            r"`=\s*this\.vsci_role\s*`": str(meta.get("vsci_role", "")),
+        }
+        for pattern, val in replacements.items():
+            body = re.sub(pattern, val, body)
 
-    replacements = {
-        r"`=\s*this\.file\.name\s*`": str(actor_name),
-        r"`=\s*this\.v_vector\s*`": f"{v_raw:.2f}",
-        r"\[=\s*this\.v_vector\s*\]": f"[{v_raw:.2f}]",
-        r"\[=\s*this\.s_vector\s*\]": f"[{s:.2f}]",
-        r"\[=\s*this\.c_vector\s*\]": f"[{c:.2f}]",
-        r"\[=\s*this\.i_vector\s*\]": f"[{i:.2f}]",
-        r"`=\s*this\.vsci_influences_on\s*`": format_list(meta.get("vsci_influences_on")),
-        r"`=\s*this\.vsci_dependent_on\s*`": format_list(meta.get("vsci_dependent_on")),
-        r"`=\s*this\.vsci_competes_with\s*`": format_list(meta.get("vsci_competes_with")),
-        r"`=\s*this\.vsci_cooperates_with\s*`": format_list(meta.get("vsci_cooperates_with")),
-        r"`=\s*this\.vsci_role\s*`": str(meta.get("vsci_role", "")),
-    }
-    for pattern, val in replacements.items():
-        body = re.sub(pattern, val, body)
+    # Сценарий 2: Старое досье (таблица уже есть, добавляем радар SVG сразу после неё)
+    elif "<svg" not in body:
+        table_end = re.search(r"(\|.*TOTAL VSCI INDEX.*\|.*\n)", body, re.IGNORECASE)
+        if table_end:
+            pos = table_end.end()
+            body = body[:pos] + "\n" + svg_html + "\n" + body[pos:]
+        else:
+            body = svg_html + "\n\n" + body
 
     if "title:" not in fm_raw:
         fm_raw = f'title: "{actor_name} — Sovereignty Audit ({meta.get("horizon", "2026–2056")})"\n' + fm_raw
@@ -154,7 +172,7 @@ def run():
         for file in files:
             if file.endswith(".md") and file.lower() != "index.md":
                 process_file(os.path.join(root, file))
-    print("Compiled all VSCI Obsidian dossiers with inline SVG radars.")
+    print("Compiled all VSCI dossiers (both Obsidian and legacy formats) with SVG radars.")
 
 if __name__ == "__main__":
     run()
