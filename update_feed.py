@@ -11,7 +11,6 @@ DATASET_INDEX_FILE = os.path.join(DATASET_DIR, "index.md")
 
 FILENAME_PATTERN = re.compile(r"^(en|ru|fr|es)_(\d{2}-\d{2}-\d{4})_(.+)\.md$", re.IGNORECASE)
 
-# Красивые заголовки для стандартных названий 4 папок (если названы иначе — подставит имя папки с большой буквы)
 FOLDER_TITLES = {
     "states": "Sovereign States",
     "countries": "Sovereign States",
@@ -125,7 +124,9 @@ def build_dataset_index():
     os.makedirs(DATASET_DIR, exist_ok=True)
     subfolders = sorted([
         d for d in os.listdir(DATASET_DIR)
-        if os.path.isdir(os.path.join(DATASET_DIR, d)) and not d.startswith(".")
+        if os.path.isdir(os.path.join(DATASET_DIR, d))
+        and not d.startswith(".")
+        and d.lower() != "assets"
     ])
 
     sections_md = []
@@ -161,7 +162,7 @@ def build_dataset_index():
                 "date_obj": date_obj,
                 "date_str": date_str,
                 "title": title,
-                "link": f"[[dataset/{folder}/{note_slug}|{title}]]"
+                "link": f"[{title}](./{folder}/{note_slug})"
             })
 
         profiles.sort(key=lambda x: (x["date_obj"], x["title"]), reverse=True)
