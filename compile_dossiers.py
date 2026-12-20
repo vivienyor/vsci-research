@@ -30,10 +30,14 @@ def build_inline_svg(actor_name, v, s, c, i, score):
     max_r = 135
     angles = [-math.pi / 2, 0, math.pi / 2, math.pi]
 
+    svg_open = (
+        '<svg xmlns="http://w3.org" viewBox="0 0 540 430" '
+        'width="100%" style="max-width: 540px; font-family: sans-serif; background: transparent;">'
+    )
+
     svg = [
         '<div style="margin: 1.5rem 0;">',
-        '<svg xmlns="http://w3.org" viewBox="0 0 540 430" width="100%" style="max-width: 540px; font-family: sans-serif; background: transparent;">',
-family: sans-serif; background: transparent;">',
+        svg_open,
         f'<text x="{cx}" y="25" text-anchor="middle" font-size="15" font-weight="bold" fill="currentColor">{actor_name} — VSCI Vector Profile</text>',
         f'<text x="{cx}" y="45" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.75">Composite Score S_VSCI = {score:.3f} • {get_tier_en(score)}</text>'
     ]
@@ -85,9 +89,9 @@ def format_list(val):
 
 def process_file(filepath):
     with open(filepath, "r", encoding="utf-8") as f:
-        content = f.read().replace("\r\n", "\n")
+        content = f.read().replace("\(\r\\)n", "\n")
 
-    fm_match = re.match(r"^---\s*\n(.*?)\n---\s*\n(.*)$", content, re.DOTALL)
+    fm_match = re.match(r"^---\s*\n(.*?)\n---\s*\n(.*)\$", content, re.DOTALL)
     if not fm_match:
         return
 
