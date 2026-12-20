@@ -19,7 +19,6 @@ def get_tier_en(score):
         return "PROTECTORATE / DEPENDENT ZONE (0.00–0.39)"
 
 def generate_svg_radar(actor_name, v, s, c, i, score, output_svg_path):
-    # Отрисовка строго по вашим 4 осям из chartData: V, S, C, I (шкала 0.0 - 1.0, шаг 0.2)
     values = [v, s, c, i]
     labels = [
         f"V (Volatility): {v:.2f}",
@@ -38,7 +37,6 @@ def generate_svg_radar(actor_name, v, s, c, i, score, output_svg_path):
         f'<text x="{cx}" y="45" text-anchor="middle" font-size="12" fill="#555555">Composite Score S_VSCI = {score:.3f} • {get_tier_en(score)}</text>'
     ]
 
-    # Концентрическая сетка с шагом 0.2 (0.2, 0.4, 0.6, 0.8, 1.0) как в вашем chartData
     for level in [0.2, 0.4, 0.6, 0.8, 1.0]:
         r = max_r * level
         svg.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#cccccc" stroke-width="1" stroke-dasharray="3,3"/>')
@@ -100,7 +98,6 @@ def process_file(filepath):
     except Exception:
         return
 
-    # Обрабатываем только карточки с векторами VSCI
     if "v_vector" not in meta:
         return
 
@@ -120,7 +117,6 @@ def process_file(filepath):
 
     generate_svg_radar(actor_name, v_raw, s, c, i, total, svg_path)
 
-    # Формируем статическую таблицу и картинку вместо блока dataviewjs
     static_block = f"""| Vector | Raw Value | Effective Weight | VSCI Contribution |
 
 | :--- | :---: | :---: | :---: |
@@ -130,12 +126,10 @@ def process_file(filepath):
 | **I (Infrastructure)** | `{i:.2f}` | 30% | `{(0.30 * i):.4f}` |
 | **COMPOSITE VSCI SCORE** | **`{total:.3f}`** | **100%** | **{tier}** |
 
-![{actor_name} VSCI Radar](../assets/{svg_filename})"""
+![[{svg_filename}]]"""
 
-    # Заменяем блок ```dataviewjs ... ``` на статическую таблицу + SVG
     body = re.sub(r"```dataviewjs.*?```", static_block, body, flags=re.DOTALL)
 
-    # Заменяем инлайн-формулы Obsidian (`= this.поле`) на реальные значения
     replacements = {
         r"`=\s*this\.file\.name\s*`": str(actor_name),
         r"`=\s*this\.v_vector\s*`": f"{v_raw:.2f}",
@@ -152,7 +146,6 @@ def process_file(filepath):
     for pattern, val in replacements.items():
         body = re.sub(pattern, val, body)
 
-    # Добавляем title в frontmatter, если его не было (для корректного отображения в Quartz)
     if "title:" not in fm_raw:
         fm_raw = f'title: "{actor_name} — Sovereignty Audit ({meta.get("horizon", "2026–2056")})"\n' + fm_raw
 
