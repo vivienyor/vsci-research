@@ -31,8 +31,8 @@ def build_inline_svg(actor_name, v, s, c, i, score):
     angles = [-math.pi / 2, 0, math.pi / 2, math.pi]
 
     svg = [
-        f'<div style="margin: 1.5rem 0;">',
-        f'<svg xmlns="http://w3.org" viewBox="0 0 540 430" width="100%" style="max-width: 540px; font-family: sans-serif; background: transparent;">',
+        '<div style="margin: 1.5rem 0;">',
+        '<svg xmlns="http://w3.org" viewBox="0 0 540 430" width="100%" style="max-width: 540px; font-family: sans-serif; background: transparent;">',
         f'<text x="{cx}" y="25" text-anchor="middle" font-size="15" font-weight="bold" fill="currentColor">{actor_name} — VSCI Vector Profile</text>',
         f'<text x="{cx}" y="45" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.75">Composite Score S_VSCI = {score:.3f} • {get_tier_en(score)}</text>'
     ]
@@ -84,7 +84,7 @@ def format_list(val):
 
 def process_file(filepath):
     with open(filepath, "r", encoding="utf-8") as f:
-        content = f.read()
+        content = f.read().replace("\(\r\\)n", "\n")
 
     fm_match = re.match(r"^---\s*\n(.*?)\n---\s*\n(.*)\$", content, re.DOTALL)
     if not fm_match:
@@ -96,7 +96,6 @@ def process_file(filepath):
     except Exception:
         return
 
-    # Поддержка 2 форматов: 1) Obsidian (v_vector) и 2) Старые досье (vectors.v_volatility)
     vectors_dict = meta.get("vectors") if isinstance(meta.get("vectors"), dict) else {}
 
     if "v_vector" in meta:
@@ -120,7 +119,6 @@ def process_file(filepath):
     actor_name = meta.get("actor") or meta.get("country") or meta.get("title") or base_name
     svg_html = build_inline_svg(actor_name, v_raw, s, c, i, total)
 
-    # Сценарий 1: Карточка из Obsidian с блоком dataviewjs
     if "```dataviewjs" in body:
         table_md = (
             "| Vector | Raw Value | Effective Weight | VSCI Contribution |\n"
@@ -150,7 +148,6 @@ def process_file(filepath):
         for pattern, val in replacements.items():
             body = re.sub(pattern, val, body)
 
-    # Сценарий 2: Старое досье (таблица уже есть, добавляем радар SVG сразу после неё)
     elif "<svg" not in body:
         table_end = re.search(r"(\|.*TOTAL VSCI INDEX.*\|.*\n)", body, re.IGNORECASE)
         if table_end:
@@ -172,7 +169,7 @@ def run():
         for file in files:
             if file.endswith(".md") and file.lower() != "index.md":
                 process_file(os.path.join(root, file))
-    print("Compiled all VSCI dossiers (both Obsidian and legacy formats) with SVG radars.")
+    print("Compiled all VSCI dossiers successfully.")
 
 if __name__ == "__main__":
     run()
