@@ -132,7 +132,8 @@ def build_actor_registry():
     return registry
 
 def resolve_wikilinks(text, registry):
-    def repl(match):
+    # 1. Обрабатываем существующие [[Вики-ссылки]]
+    def repl_wiki(match):
         inner = match.group(1)
         if "/" in inner:
             return match.group(0)
@@ -148,7 +149,19 @@ def resolve_wikilinks(text, registry):
             return f"[[{registry[lookup]}|{display_name}]]"
         return f"**{display_name}**"
 
-    return re.sub(r"\[\[([^\]]+)\]\]", repl, text)
+    text = re.sub(r"\[\[([^\]]+)\]\]", repl_wiki, text)
+
+    # 2. Автоматически превращаем жирные упоминания **Actor** в старых досье в живые ссылки
+    def repl_bold(match):
+        word = match.group(1).strip()
+        lookup = word.lower()
+        if lookup in registry:
+            return f"[[{registry[lookup]}|{word}]]"
+        return match.group(0)
+
+    text = re.sub(r"\*\*([A-Za-z\s\-]+)\*\*", repl_bold, text)
+    return text
+
 
 def process_file(filepath, registry):
     with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
