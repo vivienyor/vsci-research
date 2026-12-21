@@ -87,10 +87,74 @@ def format_list(val):
         return ", ".join(str(x) for x in val) if val else "None"
     return str(val)
 
-def process_file(filepath):
-    with open(filepath, "r", encoding="utf-8") as f:
-        content = f.read().replace("\(\r\\)n", "\n").lstrip()
+def build_actor_registry():
+    registry = {}
+    if not os.path.exists(DATASET_DIR):
+        return registry
 
+    for root, _, files in os.walk(DATASET_DIR):
+        for file in files:
+            if not file.endswith(".md") or file.lower() == "index.md":
+                continue
+            filepath = os.path.join(root, file)
+            rel_path = os.path.relpath(filepath, "content").replace("\\", "/")[:-3]
+
+            slug_part = re.sub(r"^(en|ru|fr|es)_\d{2}-\d{2}-\d{4}_", "", file[:-3], flags=re.IGNORECASE).lower()
+            registry[slug_part] = rel_path
+            registry[slug_part.replace("-", " ")] = rel_path
+
+            with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
+                content = "\n".join(f.read().splitlines()).lstrip()
+            if content.startswith("---"):
+                parts = content.split("---", 2)
+                if len(parts) >= 3:
+                    try:
+                        meta = yaml.safe_load(parts[1]) or {}
+                        for key in ("country", "actor"):
+                            if meta.get(key):
+                                name_clean = str(meta[key]).strip().lower()
+                                registry[name_clean] = rel_path
+                    except Exception:
+                        pass
+
+    aliases = {
+        "usa": "united states",
+        "us": "united states",
+        "eu": "european union",
+        "prc": "china",
+        "rok": "south korea",
+        "uk": "united kingdom",
+    }
+    for alias, target in aliases.items():
+        if target in registry and alias not in registry:
+            registry[alias] = registry[target]
+
+    return registry
+
+def resolve_wikilinks(text, registry):
+    def repl(match):
+        inner = match.group(1)
+        if "/" in inner:
+            return match.group(0)
+        parts = inner.split("|", 1)
+        target_name = parts[0].strip()
+        display_name = parts[1].strip() if len(parts) > 1 else target_name
+
+        if target_name.startswith("02-VSCI"):
+            return f"*{display_name}*"
+
+        lookup = target_name.lower()
+        if lookup in registry:
+            return f"[[{registry[lookup]}|{display_name}]]"
+        return f"**{display_name}**"
+
+    return re.sub(r"\[\[([^\]]+)\]\]", repl, text)
+
+def process_file(filepath, registry):
+    with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
+        raw_text = f.read()
+
+    content = "\n".join(raw_text.splitlines()).lstrip()
     if not content.startswith("---"):
         return
 
@@ -142,11 +206,14 @@ def process_file(filepath):
 
         replacements = {
             r"`=\s*this\.file\.name\s*`": str(actor_name),
+            r"\[`?=\s*this\.v_vector\s*`?\]": f"[{v_raw:.2f}]",
+            r"\[`?=\s*this\.s_vector\s*`?\]": f"[{s:.2f}]",
+            r"\[`?=\s*this\.c_vector\s*`?\]": f"[{c:.2f}]",
+            r"\[`?=\s*this\.i_vector\s*`?\]": f"[{i:.2f}]",
             r"`=\s*this\.v_vector\s*`": f"{v_raw:.2f}",
-            r"\[=\s*this\.v_vector\s*\]": f"[{v_raw:.2f}]",
-            r"\[=\s*this\.s_vector\s*\]": f"[{s:.2f}]",
-            r"\[=\s*this\.c_vector\s*\]": f"[{c:.2f}]",
-            r"\[=\s*this\.i_vector\s*\]": f"[{i:.2f}]",
+            r"`=\s*this\.s_vector\s*`": f"{s:.2f}",
+            r"`=\s*this\.c_vector\s*`": f"{c:.2f}",
+            r"`=\s*this\.i_vector\s*`": f"{i:.2f}",
             r"`=\s*this\.vsci_influences_on\s*`": format_list(meta.get("vsci_influences_on")),
             r"`=\s*this\.vsci_dependent_on\s*`": format_list(meta.get("vsci_dependent_on")),
             r"`=\s*this\.vsci_competes_with\s*`": format_list(meta.get("vsci_competes_with")),
@@ -164,6 +231,8 @@ def process_file(filepath):
         else:
             body = svg_html + "\n\n" + body
 
+    body = resolve_wikilinks(body, registry)
+
     if "title:" not in fm_raw:
         fm_raw = f'\ntitle: "{actor_name} — Sovereignty Audit ({meta.get("horizon", "2026–2056")})"' + fm_raw
 
@@ -173,11 +242,12 @@ def process_file(filepath):
 def run():
     if not os.path.exists(DATASET_DIR):
         return
+    registry = build_actor_registry()
     for root, _, files in os.walk(DATASET_DIR):
         for file in files:
             if file.endswith(".md") and file.lower() != "index.md":
-                process_file(os.path.join(root, file))
-    print("Compiled all VSCI dossiers successfully.")
+                process_file(os.path.join(root, file), registry)
+    print(f"Compiled all VSCI dossiers and resolved {len(registry)} internal links.")
 
 if __name__ == "__main__":
     run()
