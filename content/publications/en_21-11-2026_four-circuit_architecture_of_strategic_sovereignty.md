@@ -4,6 +4,12 @@ title: Four-Circuit Architecture of Strategic Sovereignty - Methodology and Math
 
 **by Vivien Yor**
 
+
+> [!NOTE] Updated Methodology Available — VSCI v4.0 (December 22, 2026)
+> A bounded edition, *Bounded Regime Calibration of VSCI v4.0*, is now available with composite outputs strictly inside `(0, 1]`, non-singular threshold damping, and calibration across three systemic regimes.
+> **DOI (v4.0):** `10.5281/zenodo.25518446` · Original v1.0 baseline preserved at `10.5281/zenodo.24552085`.
+
+
 **DOI Badge**
 https://doi.org/10.5281/zenodo.24552085
 https://zenodo.org/communities/vivien-yor-analytics/

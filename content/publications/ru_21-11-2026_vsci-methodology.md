@@ -2,6 +2,12 @@
 title: Four-Circuit Architecture of Strategic Sovereignty - Methodology and Mathematical Apparatus of the VSCI (Vivien’s Sovereign Capability Index)
 ---
 
+> [!NOTE] Вышла актуальная редакция методики — VSCI v4.0 (22 декабря 2026)
+> Опубликована нормированная версия *Bounded Regime Calibration of VSCI v4.0* с областью значений строго на `(0, 1]`, регулярным пороговым демпфером и расчётом по трём режимам.
+> **DOI v4.0:** https://doi.org/10.5281/zenodo.25518446 · Исходная редакция v1.0 сохранена по DOI https://doi.org/10.5281/zenodo.24552085
+
+
+
 
 **DOI Badge**
 https://doi.org/10.5281/zenodo.24552085
