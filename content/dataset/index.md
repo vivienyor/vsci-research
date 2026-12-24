@@ -2,7 +2,7 @@
 title: VSCI Dataset & Actor Profiles
 ---
 
-**Navigation:** [Publications](../index) | [Dataset](index) | [Methodology](../methodology) | [About Laboratory](../about)
+**Navigation:** [Publications](../index) | [Tables v4.0](./states/en_24-12-2026_vsci-v4-categorized-tables) | [Dataset](index) | [Paper v4.0](../publications/en_22-12-2026_vsci-v4-regime-calibration) | [Methodology v.3.0](../methodology) | [About Laboratory](../about)
 
 ---
 

@@ -86,7 +86,7 @@ def build_main_index():
 title: Published Analyses & Chronological Papers
 ---
 
-**Navigation:** [Publications](index) | [Dataset](dataset/index) | [Methodology](methodology) | [About Laboratory](about)
+**Navigation:** [Publications](index) | [Tables v4.0](./dataset/states/en_24-12-2026_vsci-v4-categorized-tables) | [Dataset](dataset/index) | [Paper v4.0](./publications/en_22-12-2026_vsci-v4-regime-calibration) | [Methodology v.3.0](methodology) | [About Laboratory](about)
 
 ---
 
@@ -186,7 +186,7 @@ def build_dataset_index():
 title: VSCI Dataset & Actor Profiles
 ---
 
-**Navigation:** [Publications](../index) | [Dataset](index) | [Methodology](../methodology) | [About Laboratory](../about)
+**Navigation:** [Publications](../index) | [Tables v4.0](./states/en_24-12-2026_vsci-v4-categorized-tables) | [Dataset](index) | [Paper v4.0](../publications/en_22-12-2026_vsci-v4-regime-calibration) | [Methodology v.3.0](../methodology) | [About Laboratory](../about)
 
 ---
 
