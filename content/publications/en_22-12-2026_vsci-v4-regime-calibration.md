@@ -1,31 +1,27 @@
 ---
 title: "Bounded Regime Calibration of VSCI v4.0"
+model_version: "4.0"
 date: 2026-12-22
+status: published
+publish: true
+lang: EN
+reference_doi: "10.5281/zenodo.24552085"
 tags:
-  - vsci
-  - methodology
-  - regime-calibration
-  - reproducibility
+  - "#vsci-v4"
+  - "#methodology"
+  - "#regime-calibration"
 ---
 
-Vivien Yor
+**Release DOIs:** [Working Paper v4.0 - Zenodo](https://doi.org/10.5281/zenodo.25518446) | [71 EN Actor Profiles - Figshare](https://doi.org/10.6084/m9.figshare.35489518) | [Baseline v1.0 - Zenodo](https://doi.org/10.5281/zenodo.24552085)
+# Bounded Regime Calibration of VSCI v4.0
 
-ORCID: 0009-0009-07030-8151
-
-**Version:** 4.0 · **License:** CC BY 4.0 · **ORCID:** `0009-0009-7030-8151`  
-**DOI (v4.0):** `10.5281/zenodo.25518446`  
-**Reference baseline (v1.0):** `10.5281/zenodo.24552085`
+**Document Type:** Methodological Working Paper (Zenodo Edition, v4.0)  
+**Keywords:** state resilience, nonlinear aggregation, threshold damping, regime sensitivity, reproducibility  
+**Reference Baseline:** `10.5281/zenodo.24552085`
 
 ## Abstract
 
 This paper updates the four-circuit resilience model to version 4.0 so that every output stays strictly inside `(0, 1]`, removes ad hoc manual adjustments, and replaces singular damping with a bounded exponential penalty. Evaluating a 20-state sample across three macro-regimes (*Globalization*, *Fragmentation*, and *Acute Crisis*) shows how shifting circuit weights and penalty severity reverses rankings between networked importers and resource-backed states.
-
-## Changelog from v1.0
-
-* **Bounded synergy factor:** `1 + 0.15 * sqrt(S_T * S_I)` is divided by `1 + 0.15 = 1.15` to prevent overshoot above `1.000`, standardizing the square-root specification across all tables and case studies.
-* **Non-singular damping:** below `tau = 0.35`, the penalty is updated to `exp(-beta * (max(0, 0.35 - S_min) / 0.35)^2)` with a fixed denominator.
-* **Harmonized inputs and weights:** Russia's vector removes the manual `+0.043` bonus in `S_M` (`(0.425, 0.770, 0.510, 0.722)`, with compute normalization rounded to `0.335`), and internal `S_M` weights are fixed at `0.35 / 0.35 / 0.30`.
-* **Three fixed regimes:** *Globalization* (`0.28 / 0.22 / 0.26 / 0.24`, `beta = 0.20`), *Fragmentation* (`0.32 / 0.24 / 0.16 / 0.28`, `beta = 0.80`), and *Acute Crisis* (`0.30 / 0.28 / 0.12 / 0.30`, `beta = 1.20`).
 
 ## 1. Model Specification (v4.0)
 
@@ -76,17 +72,9 @@ Under *Globalization*, open network centrality lifts the **United States** (`0.7
 
 Bounding both the synergy factor and the threshold exponent removes two mathematical artifacts present in v1.0 while keeping rank transitions interpretable. Remaining epistemic uncertainty concentrates in expert-coded sub-indicators and external dependency multipliers $\delta_{\text{ext}, k}$, which future releases should pair with open coding rubrics and Monte Carlo rank intervals.
 
-## Deposit Files & Reproduction
-
-Zenodo deposit `10.5281/zenodo.25518446` includes `vsci-v4-regime-calibration.pdf`, `vsci-v4-regime-calibration.md`, `reproduce_vsci_v4.py`, `vsci_v4_regimes.csv`, `README.md`, and `CITATION.cff` under CC BY 4.0.
-
-```bash
-python3 reproduce_vsci_v4.py
-```
-
 ## Citation
 
-Yor, V. (2026). *Bounded Regime Calibration of VSCI v4.0* (Working Paper v4.0). Zenodo. DOI: `10.5281/zenodo.25518446`. Reference baseline: `10.5281/zenodo.24552085`.
+Yor, V. (2026). *Bounded Regime Calibration of VSCI v4.0* (Working Paper v4.0). Zenodo. Reference baseline: `10.5281/zenodo.24552085`.
 
 ```bibtex
 @techreport{yor2026vsci4,
@@ -97,8 +85,6 @@ Yor, V. (2026). *Bounded Regime Calibration of VSCI v4.0* (Working Paper v4.0). 
   month       = {dec},
   type        = {Working Paper},
   version     = {4.0},
-  doi         = {10.5281/zenodo.25518446},
-  url         = {https://doi.org/10.5281/zenodo.25518446},
   note        = {Reference baseline DOI: 10.5281/zenodo.24552085},
   keywords    = {state resilience, nonlinear aggregation, threshold damping, regime sensitivity, reproducibility}
 }

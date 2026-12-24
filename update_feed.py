@@ -92,6 +92,8 @@ title: Published Analyses & Chronological Papers
 
 **Vivien Yor** — independent geopolitical analyst and expert on global economics, international relations, and technological development.
 
+**Release v4.0:** [Working Paper - Zenodo (10.5281/zenodo.25518446)](https://doi.org/10.5281/zenodo.25518446) · [71 EN Actor Profiles - Figshare (10.6084/m9.figshare.35489518)](https://doi.org/10.6084/m9.figshare.35489518) · [Baseline v1.0 - Zenodo (10.5281/zenodo.24552085)](https://doi.org/10.5281/zenodo.24552085) · **License:** CC BY 4.0
+
 ### Published Analyses & Chronological Papers
 *Chronological analytical notes & completed papers — **VSCI-laboratory***
 
