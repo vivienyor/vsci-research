@@ -140,7 +140,7 @@ def build_dataset_index():
         profiles = []
 
         for filename in os.listdir(folder_path):
-            if not filename.endswith(".md") or filename.lower() == "index.md":
+            if not filename.endswith(".md") or filename.lower() in ("index.md", "en_24-12-2026_vsci-v4-categorized-tables.md"):
                 continue
 
             filepath = os.path.join(folder_path, filename)
@@ -191,6 +191,8 @@ title: VSCI Dataset & Actor Profiles
 ---
 
 Structured quantitative dossiers, sovereignty audits, and empirical datasets evaluated under the **VSCI (Vivien's Sovereign Capability Index)** framework. Total indexed profiles: **{total_profiles}**.
+
+**Summary Tables (v4.0):** [VSCI v4.0 Dataset - Categorized Actor Tables (states, blocs, corporations, individuals)](./states/en_24-12-2026_vsci-v4-categorized-tables)
 
 {body_text}
 """

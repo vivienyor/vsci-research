@@ -6,13 +6,14 @@ title: VSCI Dataset & Actor Profiles
 
 ---
 
-Structured quantitative dossiers, sovereignty audits, and empirical datasets evaluated under the **VSCI (Vivien's Sovereign Capability Index)** framework. Total indexed profiles: **21**.
+Structured quantitative dossiers, sovereignty audits, and empirical datasets evaluated under the **VSCI (Vivien's Sovereign Capability Index)** framework. Total indexed profiles: **20**.
 
-### Sovereign States (21)
+**Summary Tables (v4.0):** [VSCI v4.0 Dataset - Categorized Actor Tables (states, blocs, corporations, individuals)](./states/en_24-12-2026_vsci-v4-categorized-tables)
+
+### Sovereign States (20)
 
 | Updated | Profile / Dossier |
 | :--- | :--- |
-| `24-12-2026` | [VSCI v4.0 Dataset — Categorized Actor Tables (2026–2056)](./states/en_24-12-2026_vsci-v4-categorized-tables) |
 | `21-12-2026` | [United Arab Emirates — Sovereignty Audit (2026–2056)](./states/en_21-12-2026_uae) |
 | `21-12-2026` | [Turkey — Sovereignty Audit (2026–2056)](./states/en_21-12-2026_turkey) |
 | `21-12-2026` | [Taiwan — Sovereignty Audit (2026–2056)](./states/en_21-12-2026_taiwan) |
