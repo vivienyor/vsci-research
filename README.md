@@ -1,17 +1,21 @@
-# Quartz v5
+# VSCI Research
 
-> “[One] who works with the door open gets all kinds of interruptions, but [they] also occasionally gets clues as to what the world is and what might be important.” — Richard Hamming
+Official website, publications, datasets, and research methodology for **Vivien's Sovereign Capability Index (VSCI)**, version 4.0 (2026-2056 horizon).
 
-Quartz is a set of tools that helps you publish your [digital garden](https://jzhao.xyz/posts/networked-thought) and notes as a website for free.
+## Persistent Identifiers (DOI)
 
-🔗 Read the documentation and get started: https://quartz.jzhao.xyz/
+- **Working paper (v4.0, Zenodo):** [10.5281/zenodo.25518446](https://doi.org/10.5281/zenodo.25518446)
+- **71 EN actor profiles archive (Figshare):** [10.6084/m9.figshare.35489518](https://doi.org/10.6084/m9.figshare.35489518)
+- **Baseline specification (v1.0, Zenodo):** [10.5281/zenodo.24552085](https://doi.org/10.5281/zenodo.24552085)
 
-[Join the Discord Community](https://discord.gg/cRFFHYye7t)
+## Repository Layout
 
-## Sponsors
+- `content/publications/` - chronological research papers and notes (including `en_22-12-2026_vsci-v4-regime-calibration.md`).
+- `content/dataset/` - actor dossiers and categorized v4.0 summary tables (`en_24-12-2026_vsci-v4-categorized-tables.md`).
+- `releases/v4.0/` - release metadata (`CITATION.cff`, `README.md`) and full CSV exports (`vsci_v4_by_class.csv`, `vsci_v4_converted.csv`).
+- `update_feed.py`, `compile_dossiers.py` - feed and dossier generators run during GitHub Pages deployment.
 
-<p align="center">
-  <a href="https://github.com/sponsors/jackyzha0">
-    <img src="https://cdn.jsdelivr.net/gh/jackyzha0/jackyzha0/sponsorkit/sponsors.svg" />
-  </a>
-</p>
+## Author and License
+
+- **Author:** Vivien Yor (ORCID `0009-0009-7030-8151`)
+- **Content and datasets:** CC BY 4.0
