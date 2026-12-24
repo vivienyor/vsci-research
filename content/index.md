@@ -12,5 +12,10 @@ title: Welcome to Quartz
 > **DOI (v4.0):** `10.5281/zenodo.25518446` · **Baseline (v1.0):** `10.5281/zenodo.24552085` · **License:** CC BY 4.0
 
 
-This is a blank Quartz installation.
+
 See the [documentation](https://quartz.jzhao.xyz) for how to get started.
+
+## VSCI v4.0 Pages
+
+* [[bounded-regime-calibration-vsci-v4|Bounded Regime Calibration of VSCI v4.0]] - working paper, model equations, and 20-country benchmark.
+* [[dataset_en|VSCI v4.0 Dataset - Categorized Actor Tables]] - static summary tables across states (21), blocs (9), corporations (31), and individuals (10).
