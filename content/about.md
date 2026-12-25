@@ -55,6 +55,56 @@ The VSCI Laboratory operates as an independent, insulated research node in the e
 
 ---
 
+# Version Crosswalk: Working Paper v4.0  vs Core v3.0
+
+VSCI Laboratory maintains two complementary specifications under the shared VSCI umbrella. **Core v3.0** (*Vivien’s Sovereignty Complexity Index*) models digital, cryptographic, and cognitive perimeter autonomy across five fractal scales using a linear weighted sum over $(V, S, C, I)$. **Working Paper v4.0** (*Vivien’s Sovereign Capability Index*) models macro-state resilience across three stress regimes using bounded nonlinear aggregation, threshold damping ($\tau = 0.35$), and technology–institution synergy ($\gamma = 0.15$) over $(S_T, S_M, S_N, S_I)$.
+
+> [!note] Scope Note
+> Because the transition from `v3.0` to `v4.0` reorganizes sub-indicators (`many-to-many`) rather than renaming vectors one-for-one, scores from the two releases should not be subtracted directly.
+
+## Mathematical Specifications
+
+### Core v3.0 (Linear Four-Vector Model & Pairwise Friction)
+
+For normalized actor vectors $V, S, C, I \in [0, 1]$, the composite Sovereign Capability Score is:
+
+$$S_{\mathrm{VSCI}} = 0.15\,(1 - V) + 0.30\,S + 0.25\,C + 0.30\,I$$
+
+Structural friction between two interacting actors $A$ and $B$ with contour compatibility $C_{AB} \in [0, 1]$ and critical threshold $\Theta_{\mathrm{crit}} = 0.25$ is evaluated separately as:
+
+$$\Delta \mathrm{VSCI}_{AB} = \left| S_{\mathrm{VSCI}(A)} - S_{\mathrm{VSCI}(B)} \right| \cdot (1 - C_{AB}) \leq \Theta_{\mathrm{crit}}$$
+
+### Working Paper v4.0 (Bounded Nonlinear Regime Model)
+
+For normalized circuit scores $S_T, S_M, S_N, S_I \in (0, 1]$ with $S_{\min} = \min(S_T, S_M, S_N, S_I)$, vulnerability threshold $\tau = 0.35$, and synergy parameter $\gamma = 0.15$:
+
+$$\mathrm{VSCI}_{4.0} = \exp\!\left(-\beta \left(\frac{\max(0, \tau - S_{\min})}{\tau}\right)^2\right) \cdot \sqrt{\prod_{k \in \{T, M, N, I\}} S_k^{\alpha_k}} \cdot \frac{1 + \gamma \sqrt{S_T S_I}}{1 + \gamma}$$
+
+Regime parameter sets $(\alpha_T, \alpha_M, \alpha_N, \alpha_I;\, \beta)$:
+
+- **Globalization:** $(0.28, 0.22, 0.26, 0.24;\, \beta = 0.20)$
+- **Fragmentation (baseline):** $(0.32, 0.24, 0.16, 0.28;\, \beta = 0.80)$
+- **Acute Crisis:** $(0.30, 0.28, 0.12, 0.30;\, \beta = 1.20)$
+
+## Vector-to-Circuit Mapping
+
+| v3.0 Vector | Primary v4.0 Target | Secondary Overlap | Mapping Rule |
+| :--- | :--- | :--- | :--- |
+| $S$ — Stack ($0.30$) | $S_T$ — Technology | $S_N$ — Networks | Software, AI, and compute move to $S_T$; cloud routing shifts to $S_N$ |
+| $I$ — Infrastructure ($0.30$) | $S_M$ — Resources | $S_T$, $S_N$ | Energy and raw inputs move to $S_M$; fabs to $S_T$; cables and satellites to $S_N$ |
+| $C$ — Cyber Potential ($0.25$) | $S_I$ — Institutions | $S_T$ — Technology | Crypto standards, Root CAs, and legal mandates move to $S_I$; cyber tools to $S_T$ |
+| $V$ — Volatility ($0.15$, as $1 - V$) | Distributed penalty | $S_M$, $S_I$ | Shock fragility becomes the $S_{\min}$ penalty below $\tau = 0.35$ plus macro weights |
+
+## Structural Differences to Note When Reading Profiles
+
+- **No direct score subtraction:** `v3.0` evaluates $S_{\mathrm{VSCI}} = 0.15(1 - V) + 0.30S + 0.25C + 0.30I$ on a single static profile, whereas `v4.0` outputs regime-conditional scores for Globalization ($\beta = 0.20$), Fragmentation ($\beta = 0.80$), and Acute Crisis ($\beta = 1.20$).
+- **Compensatory vs. bottleneck logic:** high performance in one vector offsets weakness in another under `v3.0`; under `v4.0`, any single circuit falling below $\tau = 0.35$ triggers exponential damping.
+- **Preserved relational layer:** the pairwise friction rule $\Delta \mathrm{VSCI}_{AB} = |S_{\mathrm{VSCI}(A)} - S_{\mathrm{VSCI}(B)}| \cdot (1 - C_{AB}) \leq 0.25$ from `v3.0` remains a standalone compatibility check and is not absorbed into the single-actor `v4.0` formula.
+- **Citation hygiene:** cite `DOI: 10.5281/zenodo.24992318` (with Glossary `10.5281/zenodo.21836891`) when referencing $(V, S, C, I)$ vectors or tier labels, and cite Working Paper `v4.0` (baseline `10.5281/zenodo.24552085`) when referencing regime scores $(S_T, S_M, S_N, S_I)$.
+
+
+---
+
 
 > *"When a sovereign space lacks an independent digital perimeter, its independence is merely a temporary permission granted by a remote server."* — **Vivien Yor**
 
