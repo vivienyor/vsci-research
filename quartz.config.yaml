@@ -213,7 +213,7 @@ plugins:
         "Vivien Books": "https://github.io"
         "ORCID: 0009-0009-7030-8151": "https://orcid.org"
         "Zenodo Archive": "https://zenodo.org"
-        "© 2026 Vivien Yor • VSCI Laboratory. All Rights Reserved (CC BY 4.0)": "https://creativecommons.org"
+        "© 2026 Vivien Yor • VSCI Laboratory. Licensed under CC BY 4.0": "https://creativecommons.org"
     layout:
       position: footer
       priority: 50
