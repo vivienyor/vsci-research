@@ -2,8 +2,8 @@
 configuration:
   pageTitle: VSCI Research
   pageTitleSuffix: ""
-  enableSPA: true
-  enablePopovers: true
+  enableSPA: false
+  enablePopovers: false
   analytics:
     provider: plausible
   locale: en-US

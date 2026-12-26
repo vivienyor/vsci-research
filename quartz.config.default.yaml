@@ -2,8 +2,8 @@
 configuration:
   pageTitle: Quartz 5
   pageTitleSuffix: ""
-  enableSPA: true
-  enablePopovers: true
+  enableSPA: false
+  enablePopovers: false
   prefetch: viewport
   analytics:
     provider: plausible
